@@ -44,6 +44,5 @@ if [ "$DRY_RUN" = 0 ]; then
   echo "Next steps:"
   echo "  1. Install the packages listed in packages.md (Klassy, Krohnkite, plasmoids, themes, fonts)."
   echo "  2. Generate colors from the wallpaper:  skwd-helm apply ~/Pictures/Wallpapers/ww.jpg && matugen image ~/Pictures/Wallpapers/ww.jpg && skwd-live-reload"
-  echo "  3. Reload running terminal toys:        skwd-live-reload"
-  echo "  4. Log out and back in so Plasma/KWin pick up every setting."
+  echo "  3. Log out and back in so Plasma/KWin pick up every setting."
 fi

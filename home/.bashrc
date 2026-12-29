@@ -37,7 +37,7 @@ unset rc
 export PATH=$PATH:$HOME/.spicetify
 # fastfetch
 
-eval "$(oh-my-posh init bash --config ~/.mytheme.omp.json)"
+command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init bash --config ~/.mytheme.omp.json)"
 
 # Memaksa Bash memperbarui ukuran baris setelah window di-resize
 shopt -s checkwinsize

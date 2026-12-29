@@ -49,7 +49,7 @@ closing the terminal.
 ## Install
 
 ```sh
-git clone <this repo> ~/Projects/dotfiles
+git clone https://github.com/fathmuiz/dotfiles.git ~/Projects/dotfiles
 cd ~/Projects/dotfiles
 ./install.sh --dry-run   # preview
 ./install.sh             # backs up replaced files to ~/.dotfiles-backup-<time>
