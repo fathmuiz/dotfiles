@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Cegah laptop suspend otomatis selama Spotify benar-benar Playing.
+
+- Layar tetap boleh mati/terkunci (yang diblokir cuma sleep/suspend).
+- Spotify pause/berhenti/ditutup -> blokir dilepas, laptop boleh sleep lagi.
+- Tutup lid saat musik jalan -> blokir dilepas lalu suspend seperti perilaku
+  default KDE (kecuali ada monitor eksternal terhubung).
+- Baterai <=10% dan tidak dicas -> blokir dilepas demi melindungi baterai.
+Dipasang aeby 2026-12-28 atas permintaan muiz.
+"""
+import glob
+import os
+import signal
+import subprocess
+import sys
+import time
+
+POLL_SECONDS = 3
+LOW_BATTERY = 10
+inhibitor = None
+lid_was_closed = False
+running = True
+
+
+def log(msg):
+    print(f"[spotify-keep-awake] {msg}", flush=True)
+
+
+def spotify_playing():
+    if os.environ.get("SPOTIFY_KEEP_AWAKE_TEST") == "playing":
+        return True
+    try:
+        players = subprocess.run(
+            ["playerctl", "-l"], capture_output=True, text=True, timeout=5
+        ).stdout.splitlines()
+    except Exception:
+        return False
+    for name in players:
+        if "spotify" in name.lower():
+            try:
+                status = subprocess.run(
+                    ["playerctl", "-p", name.strip(), "status"],
+                    capture_output=True, text=True, timeout=5,
+                ).stdout.strip()
+            except Exception:
+                return False
+            return status == "Playing"
+    return False
+
+
+def lid_closed():
+    for path in glob.glob("/proc/acpi/button/lid/*/state"):
+        try:
+            with open(path) as f:
+                if "closed" in f.read():
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def external_display_connected():
+    connected = 0
+    for path in glob.glob("/sys/class/drm/card*-*/status"):
+        try:
+            with open(path) as f:
+                if f.read().strip() == "connected":
+                    connected += 1
+        except OSError:
+            pass
+    return connected > 1
+
+
+def battery_critical():
+    for cap_path in glob.glob("/sys/class/power_supply/BAT*/capacity"):
+        try:
+            with open(cap_path) as f:
+                capacity = int(f.read().strip())
+            with open(cap_path.replace("capacity", "status")) as f:
+                status = f.read().strip()
+        except (OSError, ValueError):
+            continue
+        if status == "Discharging" and capacity <= LOW_BATTERY:
+            return True
+    return False
+
+
+last_acquire_failure = 0.0
+
+
+def acquire():
+    global inhibitor, last_acquire_failure
+    if inhibitor is not None and inhibitor.poll() is None:
+        return
+    if time.monotonic() - last_acquire_failure < 60:
+        return
+    inhibitor = subprocess.Popen([
+        "systemd-inhibit", "--what=sleep", "--who=Spotify",
+        "--why=Spotify lagi muter musik", "--mode=block",
+        "sleep", "infinity",
+    ])
+    time.sleep(0.5)
+    if inhibitor.poll() is not None:
+        # Mis. ditolak polkit dari sesi non-grafis. Jangan spam retry/log.
+        last_acquire_failure = time.monotonic()
+        inhibitor = None
+        log("GAGAL memblokir suspend (inhibitor ditolak), coba lagi 60 detik lagi")
+        return
+    log("Spotify Playing -> suspend diblokir (layar tetap boleh mati)")
+
+
+def release(reason):
+    global inhibitor
+    if inhibitor is not None and inhibitor.poll() is None:
+        inhibitor.terminate()
+        try:
+            inhibitor.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            inhibitor.kill()
+        log(f"blokir suspend dilepas: {reason}")
+    inhibitor = None
+
+
+def stop(signum, frame):
+    global running
+    running = False
+
+
+signal.signal(signal.SIGTERM, stop)
+signal.signal(signal.SIGINT, stop)
+
+log("mulai, nunggu Spotify Playing")
+while running:
+    closed = lid_closed()
+    playing = spotify_playing()
+
+    if closed and not lid_was_closed and inhibitor is not None:
+        # Kita yang tadi memblokir suspend, jadi kita yang meneruskan
+        # perilaku default KDE saat lid ditutup.
+        release("lid ditutup")
+        time.sleep(1)
+        if lid_closed() and not external_display_connected():
+            log("lid tertutup tanpa monitor eksternal -> suspend")
+            subprocess.run(["systemctl", "suspend"], timeout=30)
+    elif playing and not closed and not battery_critical():
+        acquire()
+    elif inhibitor is not None:
+        if battery_critical():
+            release(f"baterai <={LOW_BATTERY}% dan tidak dicas")
+        elif closed:
+            release("lid ditutup")
+        else:
+            release("Spotify tidak lagi Playing")
+
+    lid_was_closed = closed
+    for _ in range(POLL_SECONDS):
+        if not running:
+            break
+        time.sleep(1)
+
+release("service berhenti")
+sys.exit(0)

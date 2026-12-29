@@ -1,0 +1,12 @@
+[Unit]
+Description=Cegah suspend otomatis selama Spotify Playing (layar tetap boleh mati)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/spotify-keep-awake
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

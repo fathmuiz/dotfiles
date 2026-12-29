@@ -1,0 +1,11 @@
+[Unit]
+Description=AudioRelay server (suara laptop ke HP)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/audiorelay
+SuccessExitStatus=143 SIGTERM
+
+[Install]
+WantedBy=default.target

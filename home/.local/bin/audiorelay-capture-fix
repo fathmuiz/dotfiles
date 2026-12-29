@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Jaga tangkapan AudioRelay tetap dari monitor speaker, bukan mic.
+
+AudioRelay di Fedora memilih device mic secara default, jadi suara di HP
+kecil dan jelek. Script ini memindahkan stream RtAudio ke monitor speaker
+setiap kali HP connect. Dipasang aeby 2026-12-28.
+"""
+import re
+import subprocess
+import time
+
+
+def run(*args):
+    return subprocess.run(args, capture_output=True, text=True, timeout=10).stdout
+
+
+def monitor_id():
+    for line in run("pactl", "list", "short", "sources").splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[1].endswith("HiFi__Speaker__sink.monitor"):
+            return parts[0]
+    return None
+
+
+def fix_once():
+    mon = monitor_id()
+    if not mon:
+        return
+    text = run("pactl", "list", "source-outputs")
+    for block in re.split(r"(?=Source Output #)", text):
+        m_id = re.search(r"Source Output #(\d+)", block)
+        m_src = re.search(r"^\s*Source:\s*(\d+)", block, re.M)
+        if not m_id or not m_src:
+            continue
+        if 'application.name = "RtAudio"' not in block:
+            continue
+        if m_src.group(1) != mon:
+            subprocess.run(
+                ["pactl", "move-source-output", m_id.group(1), mon],
+                capture_output=True, timeout=10,
+            )
+            print(
+                f"[audiorelay-capture-fix] stream {m_id.group(1)} "
+                f"dipindah dari source {m_src.group(1)} ke monitor speaker {mon}",
+                flush=True,
+            )
+
+
+print("[audiorelay-capture-fix] mulai, jaga tangkapan AudioRelay", flush=True)
+while True:
+    try:
+        fix_once()
+    except Exception as e:
+        print(f"[audiorelay-capture-fix] error: {e}", flush=True)
+    time.sleep(2)

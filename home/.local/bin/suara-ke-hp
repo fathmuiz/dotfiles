@@ -1,0 +1,5 @@
+#!/bin/sh
+# Nyalakan server AudioRelay + penjaga tangkapan suara.
+systemctl --user start audiorelay-capture-fix.service
+systemctl --user start audiorelay.service
+notify-send "Suara ke HP nyala" "Buka AudioRelay di HP, tab Player, tap fedora. HP dan laptop harus satu Wi-Fi." 2>/dev/null

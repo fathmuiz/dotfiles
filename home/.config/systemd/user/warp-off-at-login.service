@@ -1,0 +1,10 @@
+[Unit]
+Description=Disconnect Cloudflare WARP at login
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "sleep 3; /usr/bin/warp-cli disconnect"
+
+[Install]
+WantedBy=graphical-session.target

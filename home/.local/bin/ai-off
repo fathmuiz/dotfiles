@@ -1,0 +1,9 @@
+#!/bin/bash
+# Matikan model Ollama dari RAM + OpenCode GUI & background service
+for m in $(ollama ps 2>/dev/null | tail -n +2 | awk "{print \$1}"); do
+  echo "Stop model: $m"
+  ollama stop "$m"
+done
+"$HOME/.opencode/bin/opencode" service stop 2>/dev/null
+pkill -f "opencode-desktop/usr/bin/opencode" 2>/dev/null
+echo "AI off. RAM bebas."

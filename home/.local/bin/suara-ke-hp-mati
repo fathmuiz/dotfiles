@@ -1,0 +1,4 @@
+#!/bin/sh
+# Matikan server AudioRelay. Suara laptop berhenti dikirim ke HP.
+systemctl --user stop audiorelay.service
+notify-send "Suara ke HP mati" "Server AudioRelay sudah dimatikan." 2>/dev/null
