@@ -7,6 +7,11 @@ Inspired by [43PR](https://github.com/43PR) and
 [Caelestia](https://github.com/caelestia-dots/shell): change the wallpaper and
 the whole desktop, including the terminal toys, follows its palette.
 
+![Wallpaper change demo](screenshots/demo.gif)
+
+[Watch the full demo video](screenshots/demo.mp4) — peaclock, cmatrix,
+lavat, cava and drift recolor live when the wallpaper changes, and back.
+
 ## How the color sync works
 
 [matugen](https://github.com/InioX/matugen) extracts a palette from the
@@ -34,7 +39,8 @@ closing the terminal.
   disconnecting Cloudflare WARP at login
 - `home/.local/share/kwin/scripts/spotify-opacity` — my KWin script that
   keeps Spotify at 80% opacity without freezing long sessions
-- `wallpapers/` — the current wallpaper (via Wallhaven, `wallhaven-rdwjj7`)
+- `wallpapers/` — the wallpapers from the demo (`ww.jpg`, `city-girl-sunset.jpg`)
+  plus `wallhaven-rdwjj7.jpg` via Wallhaven
 - `packages.md` — everything that must be installed upstream instead of
   being vendored here (themes, icons, fonts, plasmoids, manual tools)
 
@@ -48,7 +54,8 @@ cd ~/Projects/dotfiles
 ```
 
 Then install the pieces in `packages.md`, run
-`matugen image ~/Pictures/Wallpapers/wallhaven-rdwjj7.jpg`, and log out and
+`skwd-helm apply ~/Pictures/Wallpapers/ww.jpg` and
+`matugen image ~/Pictures/Wallpapers/ww.jpg && skwd-live-reload`, and log out and
 back in. Add `--enable-services` to also enable the user services.
 
 ## Notes
