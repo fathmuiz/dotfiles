@@ -1,0 +1,18 @@
+[Annotations]
+annotationToolType=7
+
+[General]
+ocrLanguages=eng,ind
+
+[ImageSave]
+lastImageSaveAsLocation=
+lastImageSaveLocation=file:///tmp/audiorelay-shot.png
+translatedScreenshotsFolder=Screenshots
+
+[VideoSave]
+preferredVideoFormat=2
+translatedScreencastsFolder=Screencasts
+
+[ViewerWindow]
+1920x1080 screen: Height=1008
+1920x1080 screen: Width=954

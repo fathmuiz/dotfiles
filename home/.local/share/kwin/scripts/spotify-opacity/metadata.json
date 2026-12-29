@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "spotify-opacity",
+        "Name": "Spotify Opacity 80",
+        "Description": "Sets Spotify window opacity to 80 percent without force window rules or forced blur",
+        "Icon": "spotify",
+        "Authors": [{ "Name": "aeby" }],
+        "Category": "Window Management",
+        "Version": "1.0",
+        "License": "MIT"
+    },
+    "X-Plasma-API": "javascript"
+}

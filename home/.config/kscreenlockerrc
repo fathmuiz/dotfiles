@@ -1,0 +1,10 @@
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
+VideoUrls=[{"filename":"file://__HOME__/Downloads/guts-lone-warrior-berserk-monochrome-moewalls-com.mp4","enabled":false,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4},{"filename":"file://__HOME__/Downloads/floating-underwater-with-whales-moewalls-com.mp4","enabled":false,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4},{"filename":"file://__HOME__/Downloads/anime-girl-chilling-at-balcony-hd-live-wallpaper-for-pc.mp4","enabled":false,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4},{"filename":"file://__HOME__/Downloads/makoto-yuki-in-the-train-persona-3-reload-moewalls-com.mp4","enabled":true,"duration":0,"customDuration":0,"playbackRate":0,"alternativePlaybackRate":0,"loop":false,"dayNightPhase":4}]
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file://__HOME__/Pictures/Wallpapers/anime_girl_plus_rockets.png
+PreviewImage=file://__HOME__/Pictures/Wallpapers/anime_girl_plus_rockets.png
+SlidePaths=__HOME__/.local/share/wallpapers/,/usr/share/wallpapers/

@@ -1,0 +1,14 @@
+[Libinput][10248][517][ASUF1300:00 2808:0205 Mouse]
+LeftHanded=false
+NaturalScroll=false
+PointerAcceleration=0.000
+ScrollFactor=1.5
+
+[Libinput][10248][517][ASUF1300:00 2808:0205 Touchpad]
+PointerAcceleration=0.200
+PointerAccelerationProfile=2
+ScrollFactor=0.75
+
+[Mouse]
+cursorSize=30
+cursorTheme=Vimix-cursors
