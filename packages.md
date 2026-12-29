@@ -22,6 +22,7 @@ template `home/.config/matugen/templates/skwd-klassy.colors`.
 | lyricsooo | - | reads `LYRICSOOO_COLOR_SOURCE=matugen` |
 | pipes.sh | - | colors from matugen cache |
 | oh-my-posh | - | prompt theme in `home/.mytheme.omp.json` |
+| skwd-wall-v2 | 1.0.0-beta.29 | wallpaper daemon/picker; `skwd-helm apply <path>` changes wallpaper, config in `home/.config/skwd-wall-v2/` (API keys blanked) |
 
 ## KDE add-ons (install from KDE Store / Discover, then the configs apply)
 
