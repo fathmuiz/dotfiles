@@ -9,8 +9,10 @@ the whole desktop, including the terminal toys, follows its palette.
 
 ![Wallpaper change demo](screenshots/demo.gif)
 
-[Watch the full demo video](screenshots/demo.mp4) — peaclock, cmatrix,
-lavat, cava and drift recolor live when the wallpaper changes, and back.
+[Watch the full demo video](screenshots/demo.mp4) — drift plays a song while
+cava and lyricsooo react, peaclock/pipes.sh/cmatrix/lavat recolor live across
+three wallpapers and two desktops (Spiral + Tile), with float/wobbly and
+Overview effects.
 
 ## How the color sync works
 
@@ -39,8 +41,8 @@ closing the terminal.
   disconnecting Cloudflare WARP at login
 - `home/.local/share/kwin/scripts/spotify-opacity` — my KWin script that
   keeps Spotify at 80% opacity without freezing long sessions
-- `wallpapers/` — the wallpapers from the demo (`ww.jpg`, `city-girl-sunset.jpg`)
-  plus `wallhaven-rdwjj7.jpg` via Wallhaven
+- `wallpapers/` — my full wallpaper collection (38 images, compressed copies
+  capped at 1920px wide so the repo stays light; originals via Wallhaven etc.)
 - `packages.md` — everything that must be installed upstream instead of
   being vendored here (themes, icons, fonts, plasmoids, manual tools)
 
