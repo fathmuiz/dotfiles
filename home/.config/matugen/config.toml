@@ -1,0 +1,29 @@
+[config]
+
+[templates.accent]
+input_path = "~/.config/matugen/templates/accent.hex"
+output_path = "/tmp/skwd-accent.hex"
+
+[templates.cava]
+input_path = "~/.config/matugen/templates/cava.config"
+output_path = "~/.config/cava/config"
+
+[templates.lyricsooo]
+input_path = "~/.config/matugen/templates/colors.json"
+output_path = "~/.cache/matugen/colors.json"
+
+[templates.peaclock]
+input_path = "~/.config/matugen/templates/peaclock.config"
+output_path = "~/.peaclock/config"
+
+[templates.pipes]
+input_path = "~/.config/matugen/templates/pipes.colors"
+output_path = "~/.cache/matugen/pipes.colors"
+
+[templates.lavat]
+input_path = "~/.config/matugen/templates/lavat.colors"
+output_path = "~/.cache/matugen/lavat.colors"
+
+[templates.cmatrix]
+input_path = "~/.config/matugen/templates/cmatrix.colors"
+output_path = "~/.cache/matugen/cmatrix.colors"

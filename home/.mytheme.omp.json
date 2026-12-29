@@ -1,0 +1,237 @@
+{
+  "shell_integration": true,
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "console_title_template": "{{ if .Root }}root @ {{ end }}{{ .Folder }} :: {{ .Shell }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "foreground": "p:black",
+          "background": "p:white",
+          "leading_diamond": "╭─",
+          "trailing_diamond": "",
+          "template": " {{.Icon}} ",
+          "options": {
+            "alpine": "",
+            "arch": "",
+            "centos": "",
+            "debian": "",
+            "elementary": "",
+            "fedora": "",
+            "gentoo": "",
+            "linux": "",
+            "macos": "",
+            "manjaro": "",
+            "mint": "",
+            "opensuse": "",
+            "raspbian": "",
+            "ubuntu": "",
+            "windows": ""
+          }
+        },
+        {
+          "type": "root",
+          "style": "diamond",
+          "foreground": "p:white",
+          "background": "p:red",
+          "leading_diamond": "<transparent,p:red></>",
+          "trailing_diamond": "",
+          "template": " "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "foreground": "p:white",
+          "background": "p:blue",
+          "leading_diamond": "<transparent,p:blue></>",
+          "trailing_diamond": "",
+          "template": " {{ .Path }} ",
+          "properties": {
+            "folder_icon": "  ",
+            "folder_separator_icon": "/",
+            "home_icon": "  ",
+            "mapped_locations": {
+              "/mnt/c": "  ",
+              "/mnt/c/Users/lucas": " 󰶆 ",
+              "/mnt/c/Users/lucas/Github": "  ",
+              "/mnt/c/Users/lucas/Insync": "  ",
+              "C:/": "  ",
+              "C:/Users/lucas/Github": "  ",
+              "C:/Users/lucas/Insync": "  "
+            },
+            "max_depth": 3,
+            "style": "agnoster_short"
+          }
+        }
+      ],
+      "overflow": "hide"
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "status",
+          "style": "diamond",
+          "foreground": "p:white",
+          "background": "p:green",
+          "background_templates": [
+            "{{ if gt .Code 0 }}p:red{{ end }}"
+          ],
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "template": " {{ if gt .Code 0 }}{{ else }}{{ end }} ",
+          "properties": {
+            "always_enabled": true
+          }
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:yellow{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}",
+            "{{ if gt .Ahead 0 }}p:red{{ end }}",
+            "{{ if gt .Behind 0 }}p:green{{ end }}"
+          ],
+          "background": "p:gray",
+          "leading_diamond": "<transparent,p:gray></>",
+          "trailing_diamond": "",
+          "template": " {{ .UpstreamIcon }} {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <transparent></> <p:red> {{ .Working.String }}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <transparent></> <p:yellow> {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <transparent></>  {{ .StashCount }}{{ end }} ",
+          "properties": {
+            "branch_gone_icon": " ",
+            "branch_icon": " ",
+            "branch_identical_icon": " ",
+            "branch_max_length": 25,
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "github_icon": " "
+          }
+        },
+        {
+          "type": "dotnet",
+          "style": "diamond",
+          "foreground": "p:white",
+          "background": "p:magenta_dotnet",
+          "leading_diamond": "<transparent,p:magenta_dotnet></>",
+          "trailing_diamond": "",
+          "template": " [.NET] {{ if .Unsupported }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "python",
+          "style": "diamond",
+          "foreground": "p:black",
+          "background": "p:yellow",
+          "leading_diamond": "<transparent,p:yellow></>",
+          "trailing_diamond": "",
+          "template": "  {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Major }}.{{ .Minor }}{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "diamond",
+          "foreground": "p:black",
+          "background": "p:green_node",
+          "leading_diamond": "<transparent,p:green_node></>",
+          "trailing_diamond": "",
+          "template": "{{ if ne .Env.POSH_PROJECT_TYPE \"Laravel\" }}  {{ .Full }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "alias": "laravel_framework_version",
+          "style": "powerline",
+          "foreground": "#FFFFFF",
+          "background": "#FF2D20",
+          "template": "{{ if eq .Env.POSH_PROJECT_TYPE \"Laravel\" }}{{ if .Env.POSH_PROJECT_VERSION }}  {{ .Env.POSH_PROJECT_VERSION }} {{ end }}{{ end }}",
+          "powerline_symbol": ""
+        },
+        {
+          "type": "text",
+          "alias": "react_native_framework_version",
+          "style": "powerline",
+          "foreground": "#20232A",
+          "background": "#61DAFB",
+          "template": "{{ if eq .Env.POSH_PROJECT_TYPE \"React Native\" }}{{ if .Env.POSH_PROJECT_VERSION }}  {{ .Env.POSH_PROJECT_VERSION }} {{ end }}{{ end }}",
+          "powerline_symbol": ""
+        },
+        {
+          "type": "text",
+          "alias": "spring_boot_framework_version",
+          "style": "powerline",
+          "foreground": "#FFFFFF",
+          "background": "#6DB33F",
+          "template": "{{ if eq .Env.POSH_PROJECT_TYPE \"Spring Boot\" }} {{ if .Env.POSH_PROJECT_VERSION }} {{ .Env.POSH_PROJECT_VERSION }}{{ end }} {{ end }}",
+          "powerline_symbol": ""
+        },
+        {
+          "type": "text",
+          "alias": "docker_project_version",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "#FFFFFF",
+          "background": "#2496ED",
+          "template": "{{ if .Env.POSH_DOCKER_PROJECT }}  {{ .Env.POSH_DOCKER_VERSION }} {{ end }}"
+        }
+      ],
+      "overflow": "hide"
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:white",
+          "template": "╰─"
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "yellow",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "properties": {
+            "time_format": "15:04:05"
+          }
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "red",
+          "template": "➜ "
+        }
+      ],
+      "newline": true
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "green",
+    "background": "transparent",
+    "template": " ❯ <yellow>{{ .Segments.Time.CurrentDate | date .Segments.Time.Format }}</> <red>➜</> "
+  },
+  "secondary_prompt": {
+    "foreground": "green",
+    "background": "transparent",
+    "template": " ❯ <red>➜</> "
+  },
+  "palette": {
+    "black": "#262B44",
+    "blue": "#4B95E9",
+    "gray": "#3c4057",
+    "green": "#59C9A5",
+    "green_node": "#6CA35E",
+    "magenta_dotnet": "#7A306C",
+    "orange": "#F07623",
+    "red": "#D81E5B",
+    "violet": "#49416D",
+    "white": "#E0DEF4",
+    "yellow": "#F3AE35"
+  }
+}

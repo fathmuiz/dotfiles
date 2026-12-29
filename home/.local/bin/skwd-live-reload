@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -u
+
+STATE_DIR="$HOME/.cache/skwd-live"
+mkdir -p "$STATE_DIR"
+
+# Naikkan penanda revisi SEBELUM mengirim sinyal (dipakai marker lama peaclock/lavat)
+tmp_rev="$STATE_DIR/.rev.$$"
+date +%s%N > "$tmp_rev" && mv -f "$tmp_rev" "$STATE_DIR/rev"
+
+# Ambil palet cmatrix untuk OSC 4
+c1=""
+c2=""
+if [ -s "$HOME/.cache/matugen/cmatrix.colors" ]; then
+    {
+        IFS= read -r c1 || true
+        IFS= read -r c2 || true
+    } < "$HOME/.cache/matugen/cmatrix.colors"
+    c1=$(printf '%s' "$c1" | tr -d '#[:space:]' | tr 'a-f' 'A-F')
+    c2=$(printf '%s' "$c2" | tr -d '#[:space:]' | tr 'a-f' 'A-F')
+fi
+
+shopt -s nullglob
+for f in "$STATE_DIR"/live-*; do
+    app=""
+    tty_dev=""
+    wpid=""
+    {
+        IFS= read -r app || true
+        IFS= read -r tty_dev || true
+        IFS= read -r wpid || true
+    } < "$f"
+
+    if [ -z "$app" ] || [ ! -c "$tty_dev" ]; then
+        rm -f "$f"
+        continue
+    fi
+
+    tty_short="${tty_dev#/dev/}"
+    reload_flag="$STATE_DIR/reload-${tty_short//\//-}"
+
+    case "$app" in
+        cmatrix|drift)
+            if pgrep -t "$tty_short" -x "$app" >/dev/null 2>&1; then
+                if [[ "$c1" =~ ^[0-9A-F]{6}$ && "$c2" =~ ^[0-9A-F]{6}$ ]]; then
+                    printf '\033]4;5;rgb:%s/%s/%s\007\033]4;13;rgb:%s/%s/%s\007' \
+                        "${c1:0:2}" "${c1:2:2}" "${c1:4:2}" \
+                        "${c2:0:2}" "${c2:2:2}" "${c2:4:2}" > "$tty_dev" 2>/dev/null || true
+                fi
+            else
+                rm -f "$f"
+            fi
+            ;;
+        pipes.sh)
+            if [[ "$wpid" =~ ^[0-9]+$ ]]; then
+                if ! kill -0 "$wpid" 2>/dev/null; then
+                    rm -f "$f" "$reload_flag"
+                    continue
+                fi
+                children=$(pgrep -P "$wpid" 2>/dev/null || true)
+                if [ -n "$children" ]; then
+                    : > "$reload_flag"
+                    kill -TERM $children 2>/dev/null || true
+                fi
+            else
+                pids=$(pgrep -t "$tty_short" -x pipes.sh 2>/dev/null || true)
+                if [ -z "$pids" ]; then
+                    pids=$(pgrep -t "$tty_short" -f '^([^[:space:]]*/)?bash[[:space:]]+([^[:space:]]*/)?pipes\.sh([[:space:]]|$)' 2>/dev/null || true)
+                fi
+                if [ -n "$pids" ]; then
+                    kill -TERM $pids 2>/dev/null || true
+                else
+                    rm -f "$f"
+                fi
+            fi
+            ;;
+        peaclock|lavat)
+            pids=$(pgrep -t "$tty_short" -x "$app" 2>/dev/null || true)
+            if [ -n "$pids" ]; then
+                kill -TERM $pids 2>/dev/null || true
+            else
+                rm -f "$f"
+            fi
+            ;;
+        *)
+            rm -f "$f"
+            ;;
+    esac
+done
