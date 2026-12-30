@@ -39,6 +39,7 @@ closing the terminal.
   (Spotify keep-awake, power-profile switching, AudioRelay controls)
 - `home/.config/systemd/user/` — user services for those helpers, plus
   disconnecting Cloudflare WARP at login
+- `home/.local/share/kwin/scripts/music-layout-shortcut` — Meta+Alt+M toggles a floating drift/lyricsooo/cava/Spotify layout on any desktop
 - `home/.local/share/kwin/scripts/spotify-opacity` — my KWin script that
   keeps Spotify at 80% opacity without freezing long sessions
 - `wallpapers/` — my full wallpaper collection (38 images, compressed copies

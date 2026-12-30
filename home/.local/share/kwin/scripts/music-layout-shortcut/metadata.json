@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "music-layout-shortcut",
+        "Name": "Music Layout Shortcut",
+        "Description": "Meta+Alt+M toggles floating drift/lyricsooo/cava layout",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript"
+}
