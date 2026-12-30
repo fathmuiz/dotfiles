@@ -44,6 +44,11 @@ registerShortcut("MusicLayoutToggle", "Music Layout: Toggle Floating", "Meta+Alt
     } else {
         floatAll();
         arrange(wins, FLOAT_SLOTS);
+        var timer = new QTimer();
+        timer.singleShot = true;
+        timer.interval = 180;
+        timer.timeout.connect(function () { arrange(candidates(), FLOAT_SLOTS); });
+        timer.start();
     }
     busy = false;
 });
