@@ -61,6 +61,33 @@ Then install the pieces in `packages.md`, run
 `matugen image ~/Pictures/Wallpapers/ww.jpg && skwd-live-reload`, and log out and
 back in. Add `--enable-services` to also enable the user services.
 
+## Shortcuts
+
+These come from `home/.config/kglobalshortcutsrc` and apply after logging
+out and back in. The tiling keys need Krohnkite and the wallpaper picker
+needs skwd-wall-v2, both listed in `packages.md`.
+
+| Keys | Action |
+| --- | --- |
+| `Meta+Alt+Space` | Maximize window (also `Meta+PgUp`) |
+| `Meta+Alt+V` | Minimize window (also `Meta+PgDown`) |
+| `Meta+F` | Toggle floating for the active window (Krohnkite) |
+| `Meta+Shift+F` | Toggle floating for all windows (Krohnkite) |
+| `Meta+H/J/K/L` | Focus window left/down/up/right (Krohnkite) |
+| `Meta+Shift+H/J/K/L` | Move window left/down/up/right (Krohnkite) |
+| `Meta+Ctrl+H/J/K/L` | Resize tile (Krohnkite) |
+| `Meta+I` | Increase tile size (Krohnkite) |
+| `Meta+Return` | Set active window as master (Krohnkite) |
+| `Meta+R` | Rotate layout (Krohnkite) |
+| `Meta+M` | Monocle layout (Krohnkite) |
+| `Meta+Alt+M` | Toggle floating music layout (drift/lyricsooo/cava) |
+| `Meta+X` | Open wallpaper picker (skwd-wall-v2) |
+| `Meta+W` | Toggle Overview |
+| `Meta+Shift+P` | Launch Spotify |
+| `Ctrl+Alt+T` | Launch kitty |
+| `Alt+B` | Launch Firefox |
+| `Alt+F2` | Launch KRunner |
+
 ## Notes
 
 - KDE panel layout is tied to monitor resolution/IDs, so expect to nudge
