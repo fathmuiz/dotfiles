@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the install or the desktop setup does not work
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste API keys, tokens, or
+        passwords anywhere in this form. For security problems, follow
+        SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands or clicks, starting from a fresh clone if possible.
+      placeholder: |
+        1. git clone ...
+        2. ./install.sh --dry-run
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Fedora, Plasma, and KWin versions, and whether you are on Wayland or X11.
+      placeholder: "Fedora 45, Plasma 6.8, KWin 6.8, Wayland"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Relevant terminal output or a screenshot. Redact anything private first.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find this problem.
+          required: true
+        - label: I read the README notes and packages.md, and the missing piece is not an upstream install.
+          required: true
