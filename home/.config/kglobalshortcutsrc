@@ -99,29 +99,8 @@ MoveZoomDown=none,none,Move Zoomed Area Downwards
 MoveZoomLeft=none,none,Move Zoomed Area to Left
 MoveZoomRight=none,none,Move Zoomed Area to Right
 MoveZoomUp=none,none,Move Zoomed Area Upwards
+MusicLayoutToggle=Meta+Alt+M,none,Music Layout: Toggle Floating
 Overview=Meta+W,Meta+W,Toggle Overview
-PoloniumActivateAbove=Meta+K,none,Polonium: Activate Above
-PoloniumActivateBelow=Meta+J,none,Polonium: Activate Below
-PoloniumActivateLeft=Meta+H,none,Polonium: Activate Left
-PoloniumActivateRight=Meta+L,none,Polonium: Activate Right
-PoloniumCycleEngine=Meta+|,none,Polonium: Cycle Engine
-PoloniumPlaceAbove=Meta+Shift+K,none,Polonium: Place Window Above
-PoloniumPlaceBelow=Meta+Shift+J,none,Polonium: Place Window Below
-PoloniumPlaceLeft=Meta+Shift+H,none,Polonium: Place Window Left
-PoloniumPlaceRight=Meta+Shift+L,none,Polonium: Place Window Right
-PoloniumResizeDown=Meta+Ctrl+J,none,Polonium: Resize Tile Down
-PoloniumResizeLeft=Meta+Ctrl+H,none,Polonium: Resize Tile Left
-PoloniumResizeRight=Meta+Ctrl+L,none,Polonium: Resize Tile Right
-PoloniumResizeUp=Meta+Ctrl+K,none,Polonium: Resize Tile Up
-PoloniumSetEngineBTree=none,none,Polonium: Use Binary Tree Engine
-PoloniumSetEngineHalf=none,none,Polonium: Use Half Engine
-PoloniumSetEngineKWin=none,none,Polonium: Use KWin Engine
-PoloniumSetEnginePager=none,none,Polonium: Use Pager Engine
-PoloniumSetEnginePillars=none,none,Polonium: Use Pillars Engine
-PoloniumSetEngineThreeColumn=none,none,Polonium: Use Three Column Engine
-PoloniumToggleActiveTiling=Meta+Shift+Space,none,Polonium: Toggle Tiling on Active Window
-PoloniumToggleAllTiling=none,none,Polonium: Toggle Tiling on All Windows on Active Display
-PoloniumToggleSettingsMenu=Meta+\\\\,none,Polonium: Toggle Settings Menu
 Setup Window Shortcut=none,none,Setup Window Shortcut
 Show Desktop=Meta+D,Meta+D,Peek at Desktop
 Switch One Desktop Down=Meta+Ctrl+Down,Meta+Ctrl+Down,Switch One Desktop Down
@@ -415,9 +394,6 @@ _launch=Meta+Shift+T
 
 [services][net.local.firefox.desktop]
 _launch=Meta+Shift+E
-
-[services][net.local.zen-browser-2.desktop]
-_launch=Meta+Shift+I
 
 [services][org.kde.konsole.desktop]
 _launch=none
