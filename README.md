@@ -96,3 +96,10 @@ needs skwd-wall-v2, both listed in `packages.md`.
   fill in your own.
 - Upstream themes, icons, plasmoids and tools keep their own licenses and
   are credited in `packages.md`; only my configs and scripts live here.
+
+## Contributing
+
+Bug reports, install fixes, and documentation improvements are welcome.
+Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or
+pull request, follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report
+security problems privately as described in [`SECURITY.md`](SECURITY.md).
