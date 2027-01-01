@@ -1,0 +1,64 @@
+#!/bin/sh
+is_dry=0
+is_img=0
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run) is_dry=1 ;;
+        image) is_img=1 ;;
+    esac
+done
+
+apply_kde=0
+if [ "$is_img" -eq 1 ] && [ "$is_dry" -eq 0 ]; then
+    apply_kde=1
+fi
+
+count=$#
+skip=0
+for arg in "$@"; do
+    if [ "$skip" -eq 1 ]; then
+        skip=0
+        continue
+    fi
+    case "$arg" in
+        --source-color-index)
+            skip=1
+            continue
+            ;;
+        --source-color-index=*)
+            continue
+            ;;
+        -c|--config|-m|--mode|-t|--type)
+            if [ "$apply_kde" -eq 1 ]; then
+                skip=1
+                continue
+            fi
+            ;;
+        -c=*|--config=*|-m=*|--mode=*|-t=*|--type=*)
+            if [ "$apply_kde" -eq 1 ]; then
+                continue
+            fi
+            ;;
+    esac
+    set -- "$@" "$arg"
+    if [ "$apply_kde" -eq 1 ] && [ "$arg" = "image" ]; then
+        set -- "$@" "-m" "dark" "-t" "scheme-tonal-spot"
+    fi
+done
+shift "$count"
+
+if [ "$apply_kde" -eq 0 ]; then
+    exec /usr/bin/matugen "$@"
+fi
+
+/usr/bin/matugen -c "$HOME/.config/matugen/config.toml" "$@"
+rc=$?
+if [ "$rc" -eq 0 ] && [ -s /tmp/skwd-accent.hex ]; then
+    (
+        hex=$(tr -d '[:space:]' < /tmp/skwd-accent.hex)
+        [ -n "$hex" ] && plasma-apply-colorscheme --accent-color "$hex" >/dev/null 2>&1
+        pkill -USR2 -x cava >/dev/null 2>&1 || true
+        "$HOME/.local/bin/skwd-live-reload" >/dev/null 2>&1 || true
+    ) &
+fi
+exit "$rc"
