@@ -48,6 +48,8 @@ closing the terminal.
   (see `patches/README.md`)
 - `packages.md` — everything that must be installed upstream instead of
   being vendored here (themes, icons, fonts, plasmoids, manual tools)
+- `scripts/check.sh` — sanity-checks every shell/Python helper, JSON
+  config, and KWin script in the repo; run it before opening a PR
 
 ## Install
 
