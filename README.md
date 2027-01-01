@@ -44,6 +44,8 @@ closing the terminal.
   keeps Spotify at 80% opacity without freezing long sessions
 - `wallpapers/` — my full wallpaper collection (38 images, compressed copies
   capped at 1920px wide so the repo stays light; originals via Wallhaven etc.)
+- `patches/` — local fixes for tools installed outside `$HOME`
+  (see `patches/README.md`)
 - `packages.md` — everything that must be installed upstream instead of
   being vendored here (themes, icons, fonts, plasmoids, manual tools)
 
@@ -103,3 +105,8 @@ Bug reports, install fixes, and documentation improvements are welcome.
 Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or
 pull request, follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report
 security problems privately as described in [`SECURITY.md`](SECURITY.md).
+
+> Note: `home/.local/share/color-schemes/SkwdKlassy.colors` and
+> `home/.config/kitty/current-theme.conf` are tracked only as starting
+> defaults. Both are regenerated on every wallpaper change, so local edits
+> to them will be overwritten by matugen.

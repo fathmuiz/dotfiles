@@ -1,0 +1,43 @@
+--- a/pipes.sh
++++ b/pipes.sh
+@@ -235,8 +235,15 @@
+ }
+ 
+ 
++resized=0
+ resize() {
+-    w=$(tput cols) h=$(tput lines)
++    local _sz _h _w
++    if _sz=$(stty size 2>/dev/null) && read -r _h _w <<< "$_sz" && [ -n "$_h" ] && [ -n "$_w" ]; then
++        h=$_h
++        w=$_w
++    else
++        w=$(tput cols) h=$(tput lines)
++    fi
+ }
+ 
+ 
+@@ -269,7 +276,7 @@
+     trap cleanup HUP TERM
+ 
+     resize
+-    trap resize SIGWINCH
++    trap 'resized=1' SIGWINCH
+ }
+ 
+ 
+@@ -336,6 +343,14 @@
+             K) ((KEEPCT = (KEEPCT + 1) % 2));;
+             ?) break;;
+         esac
++        if ((resized)); then
++            resized=0
++            resize
++            printf '\033[H\033[2J'
++            tput civis
++            t=0
++            init_pipes
++        fi
+         for ((i = 0; i < p; i++)); do
+             # New position:
+             # l[] direction = 0: up, 1: right, 2: down, 3: left
