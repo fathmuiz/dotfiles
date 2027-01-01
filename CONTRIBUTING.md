@@ -28,8 +28,9 @@ are encouraged.
    For changes to `install.sh` itself, also run it against a throwaway
    home directory and confirm existing files are backed up before they are
    replaced.
-4. Sanity-check what you touched: `bash -n` for shell scripts, and make
-   sure any JSON, TOML, or KWin script you edited still parses.
+4. Sanity-check what you touched by running `./scripts/check.sh`. It
+   parses every shell and Python helper, the JSON configs, and the KWin
+   scripts in this repo.
 5. If the change is visual, attach a before/after screenshot to the pull
    request.
 
