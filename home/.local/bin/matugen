@@ -28,13 +28,13 @@ for arg in "$@"; do
         --source-color-index=*)
             continue
             ;;
-        -c|--config|-m|--mode|-t|--type)
+        -c|--config)
             if [ "$apply_kde" -eq 1 ]; then
                 skip=1
                 continue
             fi
             ;;
-        -c=*|--config=*|-m=*|--mode=*|-t=*|--type=*)
+        -c=*|--config=*)
             if [ "$apply_kde" -eq 1 ]; then
                 continue
             fi
@@ -42,7 +42,7 @@ for arg in "$@"; do
     esac
     set -- "$@" "$arg"
     if [ "$apply_kde" -eq 1 ] && [ "$arg" = "image" ]; then
-        set -- "$@" "-m" "dark" "-t" "scheme-tonal-spot"
+        case " $* " in *" -t "*) ;; *) set -- "$@" "-m" "dark" "-t" "scheme-tonal-spot" ;; esac
     fi
 done
 shift "$count"
@@ -51,8 +51,23 @@ if [ "$apply_kde" -eq 0 ]; then
     exec /usr/bin/matugen "$@"
 fi
 
-/usr/bin/matugen -c "$HOME/.config/matugen/config.toml" "$@"
+out=$(/usr/bin/matugen -c "$HOME/.config/matugen/config.toml" "$@")
 rc=$?
+# skwd-wall 1.0.1 expects flat colour strings; matugen 3.1.0 emits
+# {dark,default,light} objects, which skwd rejects as incomplete.
+printf '%s' "$out" | python3 -c '
+import json,sys
+raw=sys.stdin.read()
+try:
+    d=json.loads(raw)
+    cols=d.get("colors",{})
+    for k,v in list(cols.items()):
+        if isinstance(v,dict):
+            cols[k]={m:{"color":v[m]} for m in ("dark","light","default") if v.get(m)}
+    print(json.dumps(d))
+except Exception:
+    sys.stdout.write(raw)
+' 
 if [ "$rc" -eq 0 ] && [ -s /tmp/skwd-accent.hex ]; then
     (
         hex=$(tr -d '[:space:]' < /tmp/skwd-accent.hex)

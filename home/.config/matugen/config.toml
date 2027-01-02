@@ -27,3 +27,7 @@ output_path = "~/.cache/matugen/lavat.colors"
 [templates.cmatrix]
 input_path = "~/.config/matugen/templates/cmatrix.colors"
 output_path = "~/.cache/matugen/cmatrix.colors"
+
+[templates.kde-klassy]
+input_path = "~/.config/matugen/templates/skwd-klassy.colors"
+output_path = "~/.local/share/color-schemes/SkwdKlassy.colors"
